@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------------------------------------------------------
       name:  <unnamed>
-       log:  D:\Code_new\Regression_with_Stata\paper\Empirical_Assignment_Data-1\regression_results.log
+       log:  D:\Code_new\Regression_with_Stata\Social-Media-Marketing\regression_results.log
   log type:  text
- opened on:  16 Dec 2025, 01:04:32
+ opened on:  16 Dec 2025, 12:11:37
 
 . 
 . di "=============================================================="
@@ -431,7 +431,7 @@ subjective_experience_score |   -.042046   .1770087    -0.24   0.814    -.404631
 . 
 . log close
       name:  <unnamed>
-       log:  D:\Code_new\Regression_with_Stata\paper\Empirical_Assignment_Data-1\regression_results.log
+       log:  D:\Code_new\Regression_with_Stata\Social-Media-Marketing\regression_results.log
   log type:  text
- closed on:  16 Dec 2025, 01:04:32
+ closed on:  16 Dec 2025, 12:11:38
 -------------------------------------------------------------------------------------------------------------------------------

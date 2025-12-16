@@ -1,0 +1,279 @@
+{\rtf1\ansi\deff0 {\fonttbl{\f0\fnil Garamond;}}
+{\info {\author .}{\company .}{\title .}}
+\deflang1033\plain\fs20
+{\footer\pard\qc\plain\f0\fs20\chpgn\par}
+{
+\sectd \lndscpsxn\pgwsxn16840\pghsxn11901
+{\fs20\b\qc\line Matrix of correlations }{\par}
+{\trowd\trgaph108\trleft-108
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx3410
+\fs20\pard\intbl\ql { {Variables}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx4255
+\fs20\pard\intbl\qr { {(1)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx5101
+\fs20\pard\intbl\qr { {(2)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx5946
+\fs20\pard\intbl\qr { {(3)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx6792
+\fs20\pard\intbl\qr { {(4)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx7637
+\fs20\pard\intbl\qr { {(5)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx8482
+\fs20\pard\intbl\qr { {(6)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx9328
+\fs20\pard\intbl\qr { {(7)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx10173
+\fs20\pard\intbl\qr { {(8)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx11018
+\fs20\pard\intbl\qr { {(9)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx11864
+\fs20\pard\intbl\qr { {(10)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx12709
+\fs20\pard\intbl\qr { {(11)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx13555
+\fs20\pard\intbl\qr { {(12)}}\cell
+\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs  \cellx14400
+\fs20\pard\intbl\qr { {(13)}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(1) sales_amount}}\cell
+\cellx4255
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(2) purchase_quant~y}}\cell
+\cellx4255
+\qr {{0.878}}\cell
+\cellx5101
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(3) order_count}}\cell
+\cellx4255
+\qr {{0.879}}\cell
+\cellx5101
+\qr {{0.998}}\cell
+\cellx5946
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(4) price}}\cell
+\cellx4255
+\qr {{0.098}}\cell
+\cellx5101
+\qr {{-0.081}}\cell
+\cellx5946
+\qr {{-0.081}}\cell
+\cellx6792
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(5) days_since_ad}}\cell
+\cellx4255
+\qr {{-0.241}}\cell
+\cellx5101
+\qr {{-0.244}}\cell
+\cellx5946
+\qr {{-0.241}}\cell
+\cellx6792
+\qr {{-0.147}}\cell
+\cellx7637
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(6) urgency_score}}\cell
+\cellx4255
+\qr {{0.018}}\cell
+\cellx5101
+\qr {{-0.074}}\cell
+\cellx5946
+\qr {{-0.071}}\cell
+\cellx6792
+\qr {{0.224}}\cell
+\cellx7637
+\qr {{0.105}}\cell
+\cellx8482
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(7) emotion_score}}\cell
+\cellx4255
+\qr {{-0.008}}\cell
+\cellx5101
+\qr {{-0.039}}\cell
+\cellx5946
+\qr {{-0.034}}\cell
+\cellx6792
+\qr {{0.135}}\cell
+\cellx7637
+\qr {{0.166}}\cell
+\cellx8482
+\qr {{0.446}}\cell
+\cellx9328
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(8) objective_evid~e}}\cell
+\cellx4255
+\qr {{0.081}}\cell
+\cellx5101
+\qr {{0.064}}\cell
+\cellx5946
+\qr {{0.068}}\cell
+\cellx6792
+\qr {{0.049}}\cell
+\cellx7637
+\qr {{0.062}}\cell
+\cellx8482
+\qr {{-0.010}}\cell
+\cellx9328
+\qr {{0.573}}\cell
+\cellx10173
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(9) subjective_exp~e}}\cell
+\cellx4255
+\qr {{-0.006}}\cell
+\cellx5101
+\qr {{-0.009}}\cell
+\cellx5946
+\qr {{-0.004}}\cell
+\cellx6792
+\qr {{0.005}}\cell
+\cellx7637
+\qr {{0.148}}\cell
+\cellx8482
+\qr {{0.069}}\cell
+\cellx9328
+\qr {{0.777}}\cell
+\cellx10173
+\qr {{0.727}}\cell
+\cellx11018
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(10) product_attri~e}}\cell
+\cellx4255
+\qr {{0.036}}\cell
+\cellx5101
+\qr {{0.002}}\cell
+\cellx5946
+\qr {{0.007}}\cell
+\cellx6792
+\qr {{0.043}}\cell
+\cellx7637
+\qr {{0.174}}\cell
+\cellx8482
+\qr {{0.464}}\cell
+\cellx9328
+\qr {{0.754}}\cell
+\cellx10173
+\qr {{0.729}}\cell
+\cellx11018
+\qr {{0.719}}\cell
+\cellx11864
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(11) scarcity_score}}\cell
+\cellx4255
+\qr {{0.054}}\cell
+\cellx5101
+\qr {{-0.002}}\cell
+\cellx5946
+\qr {{0.004}}\cell
+\cellx6792
+\qr {{0.093}}\cell
+\cellx7637
+\qr {{0.081}}\cell
+\cellx8482
+\qr {{0.788}}\cell
+\cellx9328
+\qr {{0.614}}\cell
+\cellx10173
+\qr {{0.145}}\cell
+\cellx11018
+\qr {{0.351}}\cell
+\cellx11864
+\qr {{0.560}}\cell
+\cellx12709
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(12) social_intera~e}}\cell
+\cellx4255
+\qr {{-0.012}}\cell
+\cellx5101
+\qr {{-0.044}}\cell
+\cellx5946
+\qr {{-0.038}}\cell
+\cellx6792
+\qr {{0.053}}\cell
+\cellx7637
+\qr {{0.200}}\cell
+\cellx8482
+\qr {{0.480}}\cell
+\cellx9328
+\qr {{0.791}}\cell
+\cellx10173
+\qr {{0.501}}\cell
+\cellx11018
+\qr {{0.621}}\cell
+\cellx11864
+\qr {{0.691}}\cell
+\cellx12709
+\qr {{0.631}}\cell
+\cellx13555
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\cellx3410
+\fs20\pard\intbl\ql { {(13) narrative_score}}\cell
+\cellx4255
+\qr {{0.070}}\cell
+\cellx5101
+\qr {{0.066}}\cell
+\cellx5946
+\qr {{0.067}}\cell
+\cellx6792
+\qr {{-0.028}}\cell
+\cellx7637
+\qr {{0.179}}\cell
+\cellx8482
+\qr {{0.099}}\cell
+\cellx9328
+\qr {{0.693}}\cell
+\cellx10173
+\qr {{0.613}}\cell
+\cellx11018
+\qr {{0.816}}\cell
+\cellx11864
+\qr {{0.739}}\cell
+\cellx12709
+\qr {{0.395}}\cell
+\cellx13555
+\qr {{0.616}}\cell
+\cellx14400
+\qr {{1.000}}\cell
+\row}
+{\trowd\trgaph108\trleft-108
+\clbrdrt\brdrw15\brdrs\cellx14400{}\cell
+\row}
+{\sect}\sectd
+
+
+\writepositionforappend
+}}

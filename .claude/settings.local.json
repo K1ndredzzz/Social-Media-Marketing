@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(\"D:\\Stata17\\StataSE-64.exe\" /e do:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

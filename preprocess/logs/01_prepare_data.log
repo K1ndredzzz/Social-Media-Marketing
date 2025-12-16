@@ -1,0 +1,400 @@
+--------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  D:\Code_new\Regression_with_Stata\paper\Empirical_Assignment_Data-1\logs/01_prepare_data.log
+  log type:  text
+ opened on:  26 Nov 2025, 11:25:21
+
+. 
+. /*------------------------------------------------------------------------------
+>   第一步: 导入原始数据
+> ------------------------------------------------------------------------------*/
+. 
+. di "【步骤1】导入原始数据..."
+【步骤1】导入原始数据...
+
+. 
+. * 导入CSV文件
+. import delimited "sales_with_ad_variables_batch1_filtered.csv", ///
+>     encoding("UTF-8") clear varnames(1)
+(35 vars, 102,219 obs)
+
+. 
+. * 保存为临时Stata格式
+. compress
+  (0 bytes saved)
+
+. save "temp/raw_data.dta", replace
+(file temp/raw_data.dta not found)
+file temp/raw_data.dta saved
+
+. 
+. di "  原始数据记录数: " _N
+  原始数据记录数: 102219
+
+. di "  变量数: " c(k)
+  变量数: 35
+
+. 
+. /*------------------------------------------------------------------------------
+>   第二步: 数据清理和日期处理
+> ------------------------------------------------------------------------------*/
+. 
+. di ""
+
+
+. di "【步骤2】处理日期变量..."
+【步骤2】处理日期变量...
+
+. 
+. * 转换pay_date为Stata日期格式
+. gen pay_date_str = pay_date
+
+. gen pay_date_stata = date(pay_date_str, "YMD")
+
+. format pay_date_stata %td
+
+. label variable pay_date_stata "支付日期"
+
+. 
+. * 检查日期范围
+. sum pay_date_stata, detail
+
+                        支付日期
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%        23494          23491
+ 5%        23509          23491
+10%        23531          23491       Obs             102,219
+25%        23604          23491       Sum of wgt.     102,219
+
+50%        23719                      Mean           23705.76
+                        Largest       Std. dev.      118.9204
+75%        23807          23902
+90%        23863          23902       Variance       14142.07
+95%        23882          23902       Skewness      -.1410493
+99%        23898          23902       Kurtosis       1.813743
+
+. di "  原始日期范围: " %td r(min) " 至 " %td r(max)
+  原始日期范围: 25apr2024 至 10jun2025
+
+. 
+. /*------------------------------------------------------------------------------
+>   第三步: 筛选时间范围（2025年3月1日至2025年6月10日）
+> ------------------------------------------------------------------------------*/
+. 
+. di ""
+
+
+. di "【步骤3】筛选时间范围..."
+【步骤3】筛选时间范围...
+
+. 
+. * 定义时间范围
+. local start_date = date("2025-03-01", "YMD")
+
+. local end_date = date("2025-06-10", "YMD")
+
+. 
+. di "  筛选范围: " %td `start_date' " 至 " %td `end_date'
+  筛选范围: 01mar2025 至 10jun2025
+
+. di "  筛选前记录数: " _N
+  筛选前记录数: 102219
+
+. 
+. * 筛选数据
+. keep if pay_date_stata >= `start_date' & pay_date_stata <= `end_date'
+(74,290 observations deleted)
+
+. 
+. di "  筛选后记录数: " _N
+  筛选后记录数: 27929
+
+. di "  保留比例: " %5.2f (_N / 102219 * 100) "%"
+  保留比例: 27.32%
+
+. 
+. /*------------------------------------------------------------------------------
+>   第四步: 创建时间相关变量
+> ------------------------------------------------------------------------------*/
+. 
+. di ""
+
+
+. di "【步骤4】创建时间相关变量..."
+【步骤4】创建时间相关变量...
+
+. 
+. * 生成年月变量
+. gen year = year(pay_date_stata)
+
+. gen month = month(pay_date_stata)
+
+. gen day = day(pay_date_stata)
+
+. 
+. * 生成年月字符串
+. gen year_month = string(year) + "-" + string(month, "%02.0f")
+
+. label variable year_month "年月"
+
+. 
+. * 生成周几变量 (1=周一, 7=周日)
+. gen weekday = dow(pay_date_stata) + 1
+
+. replace weekday = 7 if weekday == 8
+(0 real changes made)
+
+. label variable weekday "星期几"
+
+. 
+. * 生成周末变量
+. gen weekend = (weekday >= 6)
+
+. label variable weekend "是否周末"
+
+. label define weekend_lbl 0 "工作日" 1 "周末"
+
+. label values weekend weekend_lbl
+
+. 
+. * 生成周数变量
+. gen week = week(pay_date_stata)
+
+. label variable week "第几周"
+
+. 
+. /*------------------------------------------------------------------------------
+>   第五步: 变量标签和说明
+> ------------------------------------------------------------------------------*/
+. 
+. di ""
+
+
+. di "【步骤5】添加变量标签..."
+【步骤5】添加变量标签...
+
+. 
+. * 广告曝光变量标签
+. label variable ad_main_within_3days "过去3天有主推广告"
+
+. label variable ad_main_within_7days "过去7天有主推广告"
+
+. label variable ad_side_within_7days "过去7天有附加广告"
+
+. label variable ad_any_within_7days "过去7天有任意广告"
+
+. 
+. * 广告强度变量标签
+. label variable ad_total_count_7days "过去7天广告总曝光次数"
+
+. label variable article_count_7days "过去7天文章数"
+
+. label variable days_since_last_ad_main "距上次主推广告天数"
+
+. 
+. * 促销变量标签
+. label variable latest_discount_rate "最新折扣率"
+
+. label variable has_discount_7days "过去7天有折扣"
+
+. 
+. * 生命周期变量标签
+. label variable ad_lifecycle_stage "广告生命周期阶段"
+
+. 
+. * 定义生命周期分类标签
+. label define lifecycle_lbl ///
+>     1 "pre_launch" ///
+>     2 "launch" ///
+>     3 "growth" ///
+>     4 "mature" ///
+>     5 "decline" ///
+>     6 "unknown"
+
+. 
+. /*------------------------------------------------------------------------------
+>   第六步: 数据质量检查
+> ------------------------------------------------------------------------------*/
+. 
+. di ""
+
+
+. di "【步骤6】数据质量检查..."
+【步骤6】数据质量检查...
+
+. 
+. * 检查缺失值
+. misstable summarize ad_main_within_7days ad_any_within_7days ///
+>     ad_total_count_7days article_count_7days
+(variables nonmissing or string)
+
+. 
+. * 基本描述性统计
+. di ""
+
+
+. di "广告曝光变量统计:"
+广告曝光变量统计:
+
+. tabulate ad_main_within_7days
+
+    过去7天 |
+     有主推 |
+       广告 |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |     18,895       67.65       67.65
+          1 |      9,034       32.35      100.00
+------------+-----------------------------------
+      Total |     27,929      100.00
+
+. tabulate ad_any_within_7days
+
+    过去7天 |
+     有任意 |
+       广告 |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |     13,617       48.76       48.76
+          1 |     14,312       51.24      100.00
+------------+-----------------------------------
+      Total |     27,929      100.00
+
+. 
+. di ""
+
+
+. di "广告强度变量统计:"
+广告强度变量统计:
+
+. summarize ad_total_count_7days article_count_7days, detail
+
+               过去7天广告总曝光次数
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%            0              0
+ 5%            0              0
+10%            0              0       Obs              27,929
+25%            0              0       Sum of wgt.      27,929
+
+50%            1                      Mean            1.48208
+                        Largest       Std. dev.      1.777869
+75%            3              6
+90%            4              6       Variance       3.160816
+95%            5              6       Skewness       .8055219
+99%            5              6       Kurtosis       2.186674
+
+                     过去7天文章数
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%            0              0
+ 5%            0              0
+10%            0              0       Obs              27,929
+25%            0              0       Sum of wgt.      27,929
+
+50%            1                      Mean            1.48208
+                        Largest       Std. dev.      1.777869
+75%            3              6
+90%            4              6       Variance       3.160816
+95%            5              6       Skewness       .8055219
+99%            5              6       Kurtosis       2.186674
+
+. 
+. di ""
+
+
+. di "生命周期阶段分布:"
+生命周期阶段分布:
+
+. tabulate ad_lifecycle_stage
+
+     广告生 |
+     命周期 |
+       阶段 |      Freq.     Percent        Cum.
+------------+-----------------------------------
+    decline |      8,046       28.81       28.81
+     growth |      6,437       23.05       51.86
+     launch |      3,217       11.52       63.37
+     mature |      2,717        9.73       73.10
+ pre_launch |      3,895       13.95       87.05
+    unknown |      3,617       12.95      100.00
+------------+-----------------------------------
+      Total |     27,929      100.00
+
+. 
+. /*------------------------------------------------------------------------------
+>   第七步: 保存最终数据集
+> ------------------------------------------------------------------------------*/
+. 
+. di ""
+
+
+. di "【步骤7】保存数据集..."
+【步骤7】保存数据集...
+
+. 
+. * 压缩数据
+. compress
+  variable postage_max was float now byte
+  variable most_sold_total_sold was long now int
+  variable latest_discount_rate was float now byte
+  variable pay_date_stata was float now int
+  variable year was float now int
+  variable month was float now byte
+  variable day was float now byte
+  variable weekday was float now byte
+  variable weekend was float now byte
+  variable week was float now byte
+  variable prod_title was str158 now str143
+  (1,173,018 bytes saved)
+
+. 
+. * 保存数据集
+. save "analysis_data.dta", replace
+file analysis_data.dta saved
+
+. export delimited using "analysis_data.csv", replace
+file analysis_data.csv saved
+
+. 
+. di "  数据已保存至: analysis_data.dta"
+  数据已保存至: analysis_data.dta
+
+. di "  CSV已保存至: analysis_data.csv"
+  CSV已保存至: analysis_data.csv
+
+. 
+. /*------------------------------------------------------------------------------
+>   第八步: 生成数据摘要报告
+> ------------------------------------------------------------------------------*/
+. 
+. di ""
+
+
+. di "【步骤8】生成数据摘要..."
+【步骤8】生成数据摘要...
+
+. 
+. * 打开日志文件用于记录摘要
+. file open summary using "data_summary.txt", write replace
+(file data_summary.txt not found)
+
+. 
+. * 写入摘要信息
+. file write summary "========================================" _n
+
+. file write summary "数据集摘要报告" _n
+
+. file write summary "========================================" _n
+
+. file write summary _n
+
+. 
+. file write summary "生成时间: " c(current_date) " " c(current_time) _n
+invalid syntax
+r(198);
+
+end of do-file
+
+r(198);
+
+. exit, clear

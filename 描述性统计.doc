@@ -1,0 +1,122 @@
+{\rtf1\ansi\deff0 {\fonttbl{\f0\fnil Garamond;}}
+{\info {\author .}{\company .}{\title .}}
+\deflang1033\plain\fs20
+{\footer\pard\qc\plain\f0\fs20\chpgn\par}
+{
+{
+{\b\qc\line Descriptive Statistics }{\par}
+\trowd\trgaph108\trleft-108\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs\cellx2400\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs\cellx3200\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs\cellx4600\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs\cellx6000\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs\cellx7400\clbrdrt\brdrw10\brdrs \clbrdrb\brdrw25\brdrs\cellx8800
+\ql { {Variable}}\cell
+\qr { {Obs}}\cell
+\qr { {Mean}}\cell
+\qr { {Std. Dev.}}\cell
+\qr { {Min}}\cell
+\qr { {Max}}\cell
+\row
+\trowd\trgaph108\trleft-108\cellx2400\cellx3200\cellx4600\cellx6000\cellx7400\cellx8800
+\ql { {sales amount}}\cell
+\qr {{889}}\cell
+\qr {{2478.587}}\cell
+\qr {{6374.208}}\cell
+\qr {{36.12}}\cell
+\qr {{66749.758}}\cell
+\row
+\ql { {purchase quantity}}\cell
+\qr {{889}}\cell
+\qr {{19.906}}\cell
+\qr {{47.775}}\cell
+\qr {{1}}\cell
+\qr {{421}}\cell
+\row
+\ql { {order count}}\cell
+\qr {{889}}\cell
+\qr {{18.863}}\cell
+\qr {{45.404}}\cell
+\qr {{1}}\cell
+\qr {{402}}\cell
+\row
+\ql { {price}}\cell
+\qr {{889}}\cell
+\qr {{146.676}}\cell
+\qr {{113.774}}\cell
+\qr {{30.1}}\cell
+\qr {{519}}\cell
+\row
+\ql { {days since ad}}\cell
+\qr {{889}}\cell
+\qr {{16.915}}\cell
+\qr {{18.583}}\cell
+\qr {{0}}\cell
+\qr {{96}}\cell
+\row
+\ql { {urgency score}}\cell
+\qr {{889}}\cell
+\qr {{3.21}}\cell
+\qr {{1.298}}\cell
+\qr {{1}}\cell
+\qr {{5}}\cell
+\row
+\ql { {emotion score}}\cell
+\qr {{889}}\cell
+\qr {{4.72}}\cell
+\qr {{.732}}\cell
+\qr {{2}}\cell
+\qr {{5}}\cell
+\row
+\ql { {colloquial score}}\cell
+\qr {{889}}\cell
+\qr {{4.947}}\cell
+\qr {{.224}}\cell
+\qr {{4}}\cell
+\qr {{5}}\cell
+\row
+\ql { {objective evidence~e}}\cell
+\qr {{889}}\cell
+\qr {{3.118}}\cell
+\qr {{.719}}\cell
+\qr {{1}}\cell
+\qr {{4}}\cell
+\row
+\ql { {subjective experie~e}}\cell
+\qr {{889}}\cell
+\qr {{3.846}}\cell
+\qr {{.844}}\cell
+\qr {{1}}\cell
+\qr {{5}}\cell
+\row
+\ql { {product attribute ~e}}\cell
+\qr {{889}}\cell
+\qr {{4.454}}\cell
+\qr {{.989}}\cell
+\qr {{1}}\cell
+\qr {{5}}\cell
+\row
+\ql { {scarcity score}}\cell
+\qr {{889}}\cell
+\qr {{3.479}}\cell
+\qr {{1.177}}\cell
+\qr {{1}}\cell
+\qr {{5}}\cell
+\row
+\ql { {social interaction~e}}\cell
+\qr {{889}}\cell
+\qr {{3.453}}\cell
+\qr {{.821}}\cell
+\qr {{1}}\cell
+\qr {{4}}\cell
+\row
+\ql { {narrative score}}\cell
+\qr {{889}}\cell
+\qr {{3.574}}\cell
+\qr {{.817}}\cell
+\qr {{1}}\cell
+\qr {{5}}\cell
+\row
+}
+{\trowd\trgaph108\trleft-108
+\clbrdrt\brdrw15\brdrs\cellx8800{}\cell
+\row}
+
+
+\writepositionforappend
+}}
